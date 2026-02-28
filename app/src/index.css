@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GitHub Dark Theme Colors */
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --border-color: #30363d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --accent-blue: #58a6ff;
+  --accent-green: #238636;
+  --accent-red: #da3633;
+  --accent-yellow: #d29922;
+  
+  /* Game Mode Colors */
+  --game-bg: #1a1a2e;
+  --game-accent: #16213e;
+  --pixel-green: #4ade80;
+  --pixel-cyan: #22d3ee;
+  --pixel-purple: #a855f7;
+  --pixel-orange: #fb923c;
+  --pixel-red: #f87171;
+  --pixel-yellow: #facc15;
+  --pixel-blue: #60a5fa;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Cursor Blink Animation */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Resource Warning Pulse */
+@keyframes pulse-red {
+  0%, 100% { color: var(--accent-red); opacity: 1; }
+  50% { color: #ff6b6b; opacity: 0.7; }
+}
+
+.pulse-warning {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+/* Progress Bar Stuck Animation */
+@keyframes progress-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.progress-stuck {
+  background: linear-gradient(
+    90deg,
+    var(--accent-green) 0%,
+    var(--accent-green) 98%,
+    var(--accent-yellow) 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shimmer 2s linear infinite;
+}
+
+/* Typing Effect */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 2s steps(40) forwards;
+}
+
+/* Pixel Border Effect */
+.pixel-border {
+  box-shadow: 
+    0 0 0 2px var(--pixel-green),
+    0 0 0 4px var(--game-bg),
+    0 0 0 6px var(--pixel-green);
+}
+
+/* Float Animation for Coffee Cups */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Particle Animation */
+@keyframes particle-float {
+  0% { 
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(-60px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.particle {
+  animation: particle-float 0.8s ease-out forwards;
+}
+
+/* Mode Transition */
+.mode-transition {
+  transition: transform 200ms ease-in-out, opacity 200ms ease-in-out;
+}
+
+.mode-fold {
+  transform: scaleY(0.05);
+  opacity: 0.3;
+}
+
+.mode-unfold {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Tooltip Animation */
+.tooltip-fade-in {
+  animation: fadeIn 150ms ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Code Line Highlight */
+.code-line {
+  transition: background-color 150ms ease;
+}
+
+.code-line:hover {
+  background-color: rgba(88, 166, 255, 0.1);
+}
+
+.code-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+
+.code-line:hover::before {
+  background: var(--accent-blue);
+}
+
+/* Game Grid */
+.game-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border-color);
+}
+
+.game-cell {
+  background: var(--game-bg);
+  transition: background-color 50ms ease;
+}
+
+/* Snake as Bar Chart */
+.snake-bar {
+  background: linear-gradient(180deg, var(--pixel-green) 0%, #22c55e 100%);
+  border-top: 2px solid #86efac;
+}
+
+.snake-food {
+  background: var(--pixel-red);
+  animation: food-blink 0.5s steps(1) infinite;
+}
+
+@keyframes food-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Tetris Blocks as Modules */
+.module-i { background: var(--pixel-blue); border: 1px solid #93c5fd; }
+.module-o { background: var(--pixel-yellow); border: 1px solid #fde047; }
+.module-t { background: var(--pixel-purple); border: 1px solid #d8b4fe; }
+.module-l { background: var(--pixel-orange); border: 1px solid #fdba74; }
+.module-j { background: var(--pixel-cyan); border: 1px solid #67e8f9; }
+.module-s { background: var(--pixel-green); border: 1px solid #86efac; }
+.module-z { background: var(--pixel-red); border: 1px solid #fca5a5; }
+
+/* Selection Indicator */
+.selection-indicator {
+  animation: indicator-blink 0.8s steps(1) infinite;
+}
+
+@keyframes indicator-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Coffee Mode Overlay */
+.coffee-mode {
+  background: linear-gradient(135deg, #3d2914 0%, #5c3d1e 50%, #3d2914 100%);
+}
+
+/* Sound Toggle */
+.sound-toggle {
+  transition: transform 200ms ease;
+}
+
+.sound-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Chart Animation */
+@keyframes chart-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  animation: chart-grow 0.5s ease-out forwards;
+}
+
+/* Line Chart Draw */
+@keyframes line-draw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.line-chart-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: line-draw 2s ease-out forwards;
+}
